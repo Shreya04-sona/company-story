@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarangini Packaging: company story</title>
+<meta name="description" content="A made-up company’s filings, turned into a year-by-year story with its revenue, profit and open questions.">
+<meta name="theme-color" content="#173F5F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173F5F'/%3E%3Cpath d='M8 23v-5M16 23v-9M24 23V8' stroke='%233CAEA3' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the story</a>
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#overview"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path class="b1" d="M8 23v-5"/><path class="b2" d="M16 23v-9"/><path class="b3" d="M24 23V8"/></svg>Company story</a>
+    <button class="btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Sections">
+      <a href="#overview">Overview</a><a href="#story">Year by year</a><a href="#numbers">Numbers</a><a href="#insights">Findings</a><a href="#checks">Data checks</a><a href="#filings">All filings</a>
+    </nav>
+  </div>
+</header>
+<div id="sample-bar" class="sample-bar" hidden></div>
+<main id="main" tabindex="-1">
+  <div id="problem" class="wrap problem" hidden></div>
+  <div id="loading" class="wrap problem"><p>Reading the filings…</p></div>
+  <noscript><div class="wrap problem"><h1>This page needs JavaScript</h1><p>Turn it on in your browser to see the company’s story.</p></div></noscript>
+
+  <div id="content" hidden>
+    <section id="overview" class="hero" aria-labelledby="company"></section>
+
+    <section id="story" class="band" aria-labelledby="story-h"><div class="wrap">
+      <div class="head"><div><h2 id="story-h">Year by year</h2><p>Each financial year runs from April to March. Select any event to see its details and the filing behind it.</p></div><button class="btn" id="expand" type="button" aria-pressed="false">Open all events</button></div>
+      <ol id="chapters" class="chapters"></ol>
+      <p class="more"><button class="btn" id="more-chapters" type="button" hidden></button></p>
+    </div></section>
+
+    <section id="numbers" class="band tint" aria-labelledby="numbers-h"><div class="wrap">
+      <div class="head"><div><h2 id="numbers-h">Revenue and profit</h2><p>All amounts are in ₹ lakh. Hover over, tap or tab to a bar for exact figures.</p></div></div>
+      <div id="whatif"></div>
+      <div id="charts" class="charts"></div>
+      <details class="table-twin" id="twin"><summary>See the same figures as a table</summary><div id="year-table"></div></details>
+    </div></section>
+
+    <section id="insights" class="band deep" aria-labelledby="insights-h"><div class="wrap">
+      <div class="head"><div><h2 id="insights-h">What the numbers say</h2><p>Each finding is calculated from the filings listed beside it.</p></div></div>
+      <div id="insight-list"></div>
+    </div></section>
+
+    <section id="checks" class="band tint" aria-labelledby="checks-h"><div class="wrap">
+      <div class="head"><div><h2 id="checks-h">Data Quality &amp; Filing Insights</h2><p id="checks-sum"></p></div></div>
+      <div id="issue-list"></div>
+    </div></section>
+
+    <section id="filings" class="band" aria-labelledby="filings-h"><div class="wrap">
+      <div class="head"><div><h2 id="filings-h">Every filing</h2><p>All records in the file, including the ones not counted.</p></div><button class="btn" id="csv" type="button">Download as CSV</button></div>
+      <form id="filters" class="filters" role="search">
+        <label class="grow">Search<input id="q" type="search" placeholder="ID, name, lender, amount…" autocomplete="off"></label>
+        <label>Type<select id="f-type"></select></label>
+        <label>Financial year<select id="f-year"></select></label>
+        <label>Status<select id="f-status"></select></label>
+        <button class="btn" type="reset">Clear</button>
+      </form>
+      <p id="count" class="count" role="status"></p>
+      <div id="filing-table"></div>
+      <p class="more"><button class="btn" id="more-filings" type="button" hidden></button></p>
+    </div></section>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div><h2>Try another file</h2><p>Open your own filings file in the same format. It is read on this device and is not sent anywhere.</p>
+    <p class="row"><label class="btn light file">Choose a JSON file<input id="file" type="file" accept=".json,application/json"></label></p></div>
+  <div><h2>See how the page copes</h2><p>These are test files, made to be empty, wrong, messy or very long.</p><p class="row" id="sample-btns"></p></div>
+  <p class="fine" id="note">This company and every figure are made up.</p>
+</div></footer>
+<dialog id="dialog" aria-labelledby="dialog-h"></dialog>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="js/1-ingest.js"></script>
+<script src="js/2-normalise.js"></script>
+<script src="js/3-finance.js"></script>
+<script src="js/4-checks.js"></script>
+<script src="js/5-story.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
